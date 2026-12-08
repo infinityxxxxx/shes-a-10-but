@@ -9,7 +9,7 @@ A party game for one shared phone, based on the "She's a 10, but..." trend. No a
 
 ## Features
 
-- 176 built-in "buts" in 9 categories (Funny, Red flags, Gross, Spicy, Food, School, Chaotic, Wholesome, Tech). Pick the ones you want, like in Would You Rather
+- 1253 built-in "buts" in 9 categories (Funny, Red flags, Gross, Spicy, Food, School, Chaotic, Wholesome, Tech). Pick the ones you want, like in Would You Rather. Cards don't repeat until you've seen them all, even after closing the game
 - She's / He's / They're toggle
 - Score scale: tick boxes to add 0 (really bad) and 11 (really good)
 - Sound effects, vibration (Android) and volume in Settings, same as Imposter

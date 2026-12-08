@@ -37,10 +37,10 @@
     return lo + Math.floor(rnd() * (hi - lo + 1));
   }
 
-  // Pick an unseen item first; reset when all were seen.
+  // Pick an unseen item first; when all of these were seen, reset just these.
   function pick(items, seen, rnd) {
     let fresh = items.filter(i => !seen.has(i.id));
-    if (!fresh.length) { seen.clear(); fresh = items; }
+    if (!fresh.length) { items.forEach(i => seen.delete(i.id)); fresh = items; }
     const it = fresh[Math.floor(rnd() * fresh.length)];
     seen.add(it.id);
     return it;

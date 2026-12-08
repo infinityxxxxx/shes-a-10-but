@@ -15,7 +15,9 @@ assert.strictEqual(L.guessPoints(5, 6), 1);
 assert.strictEqual(L.guessPoints(2, 8), 0);
 
 const all = L.pool(D, Object.keys(D));
-assert(all.length >= 170);
+assert(all.length >= 1170);
+assert.strictEqual(new Set(all.map(t => L.render(t.tpl, 'she').toLowerCase())).size, all.length, 'no duplicate buts');
+for (const c in D) assert(L.flaws(L.pool(D, [c])).length >= 100, c + ' has enough flaws for Rate It');
 for (const t of all) {
   for (const k of ['she', 'he', 'they']) {
     const r = L.render(t.tpl, k);

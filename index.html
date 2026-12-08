@@ -171,7 +171,10 @@ function applyTheme(t){
   document.documentElement.dataset.theme = t;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.body).backgroundColor;
 }
-const seen = new Set();
+// Cards already shown, kept between visits so reopening the game doesn't bring back old ones.
+const SEEN_KEY = 'shes-a-10-but-seen';
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch(e) {}
 const noteSeen = L.NOTES.map(() => new Set()); // no repeats until a score has used all its lines
 applyTheme(S.theme);
 
@@ -293,6 +296,7 @@ function wheel(start, label, onPick){
 // Mode 1: Rate It
 function rate(){
   const it = L.pick(L.flaws(items()), seen, rnd);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch(e) {}
   const text = L.render(it.tpl, S.pron);
   sfx.card(); buzz(BUZZ.card);
   show(
